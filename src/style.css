@@ -1,0 +1,379 @@
+/* ==========================================================================
+   PUBG 迫击炮极简测距仪 — 全屏无遮挡高对比战术暗色样式
+   ========================================================================== */
+
+:root {
+  --bg-dark: #0a0e13;
+  --bg-bar: #121821;
+  --bg-hud: rgba(14, 19, 27, 0.90);
+  --border: #2a374b;
+  --text-main: #f0f5fb;
+  --text-sub: #9cafc7;
+  --amber: #f5b82e;
+  --green: #2ecc71;
+  --red: #ff5252;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg-dark);
+  color: var(--text-main);
+  font-family: "Microsoft YaHei UI", "PingFang SC", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 13px;
+  user-select: none;
+}
+
+kbd {
+  display: inline-block;
+  padding: 0 4px;
+  font-family: Consolas, monospace;
+  font-size: 11px;
+  color: var(--amber);
+  background: rgba(0, 0, 0, 0.45);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+}
+
+/* ==================== 顶部极简栏 (46px) ==================== */
+.topbar {
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 0 12px;
+  background: var(--bg-bar);
+  border-bottom: 1px solid var(--border);
+  z-index: 1000;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-shrink: 0;
+}
+
+.brand-icon {
+  font-size: 18px;
+}
+
+.brand-icon-img {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+  display: block;
+}
+
+.brand-name {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+
+.grid-rule-tag {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--green);
+  background: rgba(46, 204, 113, 0.14);
+  border: 1px solid rgba(46, 204, 113, 0.35);
+  padding: 1px 7px;
+  border-radius: 999px;
+}
+
+/* 9 图切换条 */
+.map-switcher {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.map-btn {
+  background: #18212e;
+  border: 1px solid var(--border);
+  color: var(--text-sub);
+  padding: 4px 9px;
+  border-radius: 6px;
+  font-size: 12.5px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.12s ease;
+}
+
+.map-btn:hover {
+  color: var(--text-main);
+  border-color: #465b78;
+}
+
+.map-btn.active {
+  background: rgba(245, 184, 46, 0.18);
+  border-color: var(--amber);
+  color: var(--amber);
+  font-weight: 700;
+}
+
+.map-btn .map-size {
+  font-size: 10.5px;
+  opacity: 0.72;
+  margin-left: 3px;
+}
+
+/* 右侧操作按钮 */
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.btn {
+  background: #18212e;
+  border: 1px solid var(--border);
+  color: var(--text-sub);
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: all 0.12s ease;
+}
+
+.btn:hover {
+  color: var(--text-main);
+  border-color: #4b6282;
+}
+
+.btn.active {
+  background: rgba(245, 184, 46, 0.15);
+  border-color: var(--amber);
+  color: var(--amber);
+}
+
+.btn-clear:hover {
+  border-color: var(--red);
+  color: var(--red);
+}
+
+/* ==================== 全屏地图舞台 ==================== */
+.map-stage {
+  position: relative;
+  width: 100%;
+  height: calc(100vh - 46px);
+}
+
+.map-canvas {
+  width: 100%;
+  height: 100%;
+  background: #070a0e !important;
+  cursor: crosshair;
+}
+
+/* 右上角悬浮大字号测距卡 */
+.hud-card {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 650;
+  min-width: 265px;
+  background: var(--bg-hud);
+  backdrop-filter: blur(6px);
+  border: 1px solid #354760;
+  border-radius: 10px;
+  padding: 11px 15px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.65);
+  pointer-events: none;
+}
+
+.hud-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.hud-label {
+  font-size: 11.5px;
+  color: var(--text-sub);
+}
+
+.hud-coords {
+  font-family: Consolas, monospace;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--amber);
+}
+
+.hud-distance {
+  font-family: Consolas, "DIN Alternate", monospace;
+  font-size: 42px;
+  font-weight: 800;
+  line-height: 1.12;
+  color: var(--amber);
+  margin: 4px 0 6px;
+  letter-spacing: -0.5px;
+}
+
+.hud-distance.empty {
+  color: #55667d;
+}
+
+.hud-distance.danger {
+  color: var(--red);
+}
+
+.hud-status {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 5px;
+  display: inline-block;
+}
+
+.hud-status.neutral {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-sub);
+}
+
+.hud-status.ok {
+  background: rgba(46, 204, 113, 0.18);
+  color: var(--green);
+}
+
+.hud-status.warn {
+  background: rgba(245, 184, 46, 0.18);
+  color: var(--amber);
+}
+
+.hud-status.error {
+  background: rgba(255, 82, 82, 0.2);
+  color: var(--red);
+}
+
+/* ==================== 地图内起终点与连线米数标签 ==================== */
+.pt-marker {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 12px;
+  color: #0b0f14;
+  border: 2px solid #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
+  cursor: grab;
+}
+
+.pt-marker:active {
+  cursor: grabbing;
+}
+
+.pt-marker.pt-a {
+  background: var(--green);
+}
+
+.pt-marker.pt-b {
+  background: var(--amber);
+}
+
+/* 线段中点直接悬浮显示米数，眼不离图 */
+.line-dist-pill {
+  display: inline-block;
+  width: max-content;
+  background: rgba(10, 14, 20, 0.92);
+  border: 1.5px solid var(--amber);
+  color: var(--amber);
+  font-family: Consolas, monospace;
+  font-size: 13.5px;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 6px;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.75);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.line-dist-pill.oor {
+  border-color: var(--red);
+  color: var(--red);
+}
+
+/* 1km 网格坐标文字 (A-H / 1-8) */
+.grid-axis-label {
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 11.5px;
+  font-weight: 700;
+  font-family: Consolas, monospace;
+  text-shadow: 0 1px 3px #000, 0 0 3px #000;
+  pointer-events: none;
+}
+
+/* 右下角比例尺与 100m 网格提示 */
+.scale-hud {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  z-index: 650;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 5px;
+  pointer-events: none;
+}
+
+.grid-unit-note {
+  background: rgba(12, 17, 24, 0.86);
+  border: 1px solid var(--border);
+  color: var(--text-sub);
+  font-size: 11.5px;
+  padding: 3px 9px;
+  border-radius: 5px;
+}
+
+.grid-unit-note.zoomed-100m {
+  border-color: rgba(46, 204, 113, 0.55);
+  color: var(--green);
+  font-weight: 700;
+}
+
+.scale-bar-box {
+  background: rgba(12, 17, 24, 0.88);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 5px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+
+.scale-bar-line {
+  width: 100px;
+  height: 5px;
+  border-left: 2px solid var(--amber);
+  border-right: 2px solid var(--amber);
+  border-bottom: 2px solid var(--amber);
+  transition: width 0.1s ease;
+}
+
+#scale-bar-text {
+  font-family: Consolas, monospace;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--amber);
+}

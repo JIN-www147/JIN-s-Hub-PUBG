@@ -1,0 +1,15 @@
+{
+  "name": "pubg-measure-distance",
+  "version": "2.0.0",
+  "description": "PUBG Measure Distance — 纯离线免服务桌面迫击炮精准测距仪 (100m 标准网格免校准 · 零内存/零屏幕钩子)",
+  "author": "JIN-www147",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/JIN-www147/JIN-s-Hub-PUBG.git"
+  },
+  "scripts": {
+    "check-tiles": "node scripts/check-tiles.mjs",
+    "build-exe": "powershell -ExecutionPolicy Bypass -File scripts/build-exe.ps1"
+  }
+}

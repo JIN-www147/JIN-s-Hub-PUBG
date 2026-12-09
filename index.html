@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PUBG Measure Distance</title>
+  <link rel="icon" type="image/x-icon" href="./app.ico?v=60mm" />
+  <link rel="shortcut icon" href="./app.ico?v=60mm" />
+  <link rel="apple-touch-icon" href="./src/shell-icon.png?v=60mm" />
+  <!-- 100% 本地离线资源，零联网请求，无需后台 HTTP 服务 -->
+  <link rel="stylesheet" href="./vendor/leaflet/leaflet.css" />
+  <link rel="stylesheet" href="./src/style.css?v=60mm" />
+</head>
+<body>
+  <!-- 顶部极简导航条：切图 + 三个核心控制按钮 -->
+  <header class="topbar">
+    <div class="brand">
+      <img class="brand-icon-img" src="./src/shell-icon.png" alt="" aria-hidden="true" />
+      <span class="brand-name">PUBG Measure Distance</span>
+      <span class="grid-rule-tag">离线版 · 1小格 = 100m</span>
+    </div>
+
+    <!-- 9 张地图一键切换（支持数字键 1-9） -->
+    <nav id="map-switcher" class="map-switcher" aria-label="地图切换"></nav>
+
+    <div class="actions">
+      <button id="btn-grid" class="btn active" title="开关 1km / 100m 网格线 (快捷键 G)">
+        网格 <kbd>G</kbd>
+      </button>
+      <button id="btn-fit" class="btn" title="恢复全图视角">
+        全图
+      </button>
+      <button id="btn-clear" class="btn btn-clear" title="清空当前测距点 (快捷键 Esc 或鼠标右键)">
+        清空 <kbd>Esc</kbd>
+      </button>
+    </div>
+  </header>
+
+  <!-- 100% 全屏高清地图容器 -->
+  <main class="map-stage">
+    <div id="map" class="map-canvas"></div>
+
+    <!-- 右上角极简大字号距离/刻度悬浮卡 -->
+    <aside id="hud-card" class="hud-card" aria-live="polite">
+      <div class="hud-top">
+        <span class="hud-label">迫击炮刻度 / 水平距离</span>
+        <span id="hud-coords" class="hud-coords">待选点</span>
+      </div>
+      <div id="hud-distance" class="hud-distance empty">---</div>
+      <div id="hud-status" class="hud-status neutral">
+        左键点 2 下测距 · 拖拽图标可微调 · 右键清空
+      </div>
+    </aside>
+
+    <!-- 右下角固定比例尺与 100m 小格基准说明 -->
+    <div class="scale-hud">
+      <div id="grid-unit-note" class="grid-unit-note">黄线大格 = 1 km · 滚轮放大显示 100 m 小格</div>
+      <div class="scale-bar-box">
+        <div id="scale-bar-line" class="scale-bar-line"></div>
+        <span id="scale-bar-text">1 km</span>
+      </div>
+    </div>
+  </main>
+
+  <script src="./vendor/leaflet/leaflet.js"></script>
+  <script src="./data/maps-data.js"></script>
+  <script src="./src/app.js"></script>
+</body>
+</html>

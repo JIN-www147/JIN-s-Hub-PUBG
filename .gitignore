@@ -1,0 +1,13 @@
+# 本地独立窗口运行配置与用户隐私缓存（严禁提交）
+userdata/
+
+# 9 张地图高清 WebP 瓦片包（体积 103MB+，随 GitHub Releases 完整绿色压缩包分发）
+tiles/
+
+# 常规系统与编辑器临时文件
+node_modules/
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
