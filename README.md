@@ -4,7 +4,7 @@
   <p><strong>绝地求生（PUBG）纯离线桌面迫击炮精准测距仪 · 100m 标准网格永久免校准版</strong></p>
   <p>
     <a href="https://github.com/JIN-www147/JIN-s-Hub-PUBG/releases/latest">
-      <img src="https://img.shields.io/badge/下载绿色离线版-Releases_v2.0.0-f5b82e?style=for-the-badge&logo=windows&logoColor=black" alt="Download Latest Release" />
+      <img src="https://img.shields.io/badge/下载绿色离线版-Releases_v2.0.1-f5b82e?style=for-the-badge&logo=windows&logoColor=black" alt="Download Latest Release" />
     </a>
   </p>
   <p>
@@ -47,7 +47,7 @@
 
 1. **下载完整离线包**  
    前往右侧或顶部的 [**GitHub Releases 页面**](https://github.com/JIN-www147/JIN-s-Hub-PUBG/releases/latest)，下载最新发布的绿色免安装压缩包：  
-   `PUBG-Measure-Distance-v2.0.0-Win64-Offline.zip`（已内置完整 9 张高清地图瓦片与可执行文件）。
+   `PUBG-Measure-Distance-v2.0.1-Win64-Offline.zip`（已内置完整 9 张高清地图瓦片与可执行文件）。
 2. **解压即用**  
    将压缩包完整解压到电脑任意位置（如 `D:\PUBG Measure Distance` 或 U 盘），直接双击运行 **`PUBG Measure Distance.exe`**（也可右键发送到桌面快捷方式）。
 3. **推荐游戏内显示设置**  

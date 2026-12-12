@@ -204,52 +204,52 @@
     var cols = meta.cells[0];
     var rows = meta.cells[1];
 
-    // 硬性锁死：1 小格 = 100.000m，1 大格 = 1000.000m
+    // 硬性锁死：以左上角 (0, 0) 为原生世界坐标原点，1 小格 = 100.000m，1 大格 = 1000.000m
+    // 网格线从 0 完整铺满至 UNITS (256)，四边零留白，与游戏内大地图网格完全对齐
     var exactPxPer100m = 100 / meta.mPerPx;
     var step100mCrs = (exactPxPer100m / SOURCE_PX) * UNITS;
     var step1kmCrs = step100mCrs * 10;
 
-    var marginX = (UNITS - cols * step1kmCrs) / 2;
-    var marginY = (UNITS - rows * step1kmCrs) / 2;
-
-    var xStart = marginX;
-    var xEnd = UNITS - marginX;
-    var yStart = -marginY;
-    var yEnd = -(UNITS - marginY);
+    var totalSubCols = Math.floor(UNITS / step100mCrs + 1e-6);
+    var totalSubRows = Math.floor(UNITS / step100mCrs + 1e-6);
+    var totalMainCols = Math.floor(UNITS / step1kmCrs + 1e-6);
+    var totalMainRows = Math.floor(UNITS / step1kmCrs + 1e-6);
 
     var subStyle = {
       color: '#ffffff',
       weight: 0.75,
-      opacity: 0.30,
+      opacity: 0.32,
       interactive: false,
     };
 
-    for (var i = 0; i <= cols * 10; i++) {
+    // 100m 标准小格线：横纵全程贯通 [0 .. UNITS]，一直延伸至右/下最外边缘，不留任何空白边
+    for (var i = 1; i <= totalSubCols; i++) {
       if (i % 10 === 0) continue;
-      var sx = xStart + i * step100mCrs;
-      L.polyline([[yStart, sx], [yEnd, sx]], subStyle).addTo(state.subGridGroup);
+      var sx = i * step100mCrs;
+      L.polyline([[0, sx], [-UNITS, sx]], subStyle).addTo(state.subGridGroup);
     }
 
-    for (var j = 0; j <= rows * 10; j++) {
+    for (var j = 1; j <= totalSubRows; j++) {
       if (j % 10 === 0) continue;
-      var sy = -(marginY + j * step100mCrs);
-      L.polyline([[sy, xStart], [sy, xEnd]], subStyle).addTo(state.subGridGroup);
+      var sy = -(j * step100mCrs);
+      L.polyline([[sy, 0], [sy, UNITS]], subStyle).addTo(state.subGridGroup);
     }
 
     var mainStyle = {
       color: '#f5b82e',
       weight: 1.15,
-      opacity: 0.55,
+      opacity: 0.58,
       interactive: false,
     };
 
-    for (var ci = 0; ci <= cols; ci++) {
-      var mx = xStart + ci * step1kmCrs;
+    // 1km 主网格线：从左上角 (0, 0) 起步，并闭合右边界与下边界外框
+    for (var ci = 0; ci <= totalMainCols; ci++) {
+      var mx = ci * step1kmCrs;
       L.polyline([[0, mx], [-UNITS, mx]], mainStyle).addTo(state.mainGridGroup);
 
       if (ci < cols) {
         var colLetter = String.fromCharCode(65 + ci);
-        L.marker([yStart - 1.5, mx + step1kmCrs * 0.5], {
+        L.marker([-1.8, mx + step1kmCrs * 0.5], {
           interactive: false,
           icon: L.divIcon({
             className: 'grid-axis-label',
@@ -261,12 +261,12 @@
       }
     }
 
-    for (var rj = 0; rj <= rows; rj++) {
-      var my = -(marginY + rj * step1kmCrs);
+    for (var rj = 0; rj <= totalMainRows; rj++) {
+      var my = -(rj * step1kmCrs);
       L.polyline([[my, 0], [my, UNITS]], mainStyle).addTo(state.mainGridGroup);
 
       if (rj < rows) {
-        L.marker([my - step1kmCrs * 0.5, xStart + 2.5], {
+        L.marker([my - step1kmCrs * 0.5, 2.2], {
           interactive: false,
           icon: L.divIcon({
             className: 'grid-axis-label',
@@ -303,7 +303,7 @@
     var metersPerScreenPx = Math.pow(2, NATIVE_ZOOM - z) * state.currentMap.mPerPx;
     var screenPxPer100m = 100 / metersPerScreenPx;
 
-    if (screenPxPer100m >= 16) {
+    if (screenPxPer100m >= 10) {
       if (!state.map.hasLayer(state.subGridGroup)) {
         state.subGridGroup.addTo(state.map);
       }
@@ -323,11 +323,9 @@
     var cols = meta.cells[0];
     var rows = meta.cells[1];
     var exactPxPerKm = 1000 / meta.mPerPx;
-    var marginX = (SOURCE_PX - cols * exactPxPerKm) / 2;
-    var marginY = (SOURCE_PX - rows * exactPxPerKm) / 2;
 
-    var col = Math.min(cols - 1, Math.max(0, Math.floor((srcPx.x - marginX) / exactPxPerKm)));
-    var row = Math.min(rows - 1, Math.max(0, Math.floor((srcPx.y - marginY) / exactPxPerKm)));
+    var col = Math.min(cols - 1, Math.max(0, Math.floor(srcPx.x / exactPxPerKm)));
+    var row = Math.min(rows - 1, Math.max(0, Math.floor(srcPx.y / exactPxPerKm)));
     return String.fromCharCode(65 + col) + (row + 1);
   }
 

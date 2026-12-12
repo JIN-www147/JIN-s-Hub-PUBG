@@ -9,8 +9,8 @@ using Microsoft.Win32;
 [assembly: AssemblyTitle("PUBG Measure Distance")]
 [assembly: AssemblyDescription("PUBG Measure Distance - Offline Mortar Rangefinder")]
 [assembly: AssemblyProduct("PUBG Measure Distance")]
-[assembly: AssemblyVersion("2.0.0.0")]
-[assembly: AssemblyFileVersion("2.0.0.0")]
+[assembly: AssemblyVersion("2.0.1.0")]
+[assembly: AssemblyFileVersion("2.0.1.0")]
 
 namespace PubgMortarLauncher
 {
